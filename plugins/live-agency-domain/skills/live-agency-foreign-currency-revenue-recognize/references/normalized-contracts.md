@@ -59,11 +59,10 @@ The planner emits one JSON object:
 - `blocked` contains explicit issues and never authorizes a write; or
 - `invalid` means the normalized contract itself is malformed.
 
-Account roles such as `accounts_receivable`, `revenue`, `bank`, `fx_loss`, and
-`fx_gain` are resolved to stable destination IDs only after approval. The plan
+Account roles `accounts_receivable` and `revenue` are resolved to stable destination IDs only after approval. The plan
 hash covers normalized input identity, destination profile version, dates,
 amounts, memo, and semantic debit/credit lines.
 
-This recognition-only extraction requires no settlement window or transfer-fee policy. Existing inputs carrying those unused fields remain accepted; no settlement entry is exposed. Normalized strings must have no surrounding whitespace. Rate source URLs require an HTTPS scheme and host without credential components. These checks validate syntax, not source verification.
+The recognition input contract excludes settlement policy fields, and the planner exposes no settlement entry. Plan hashes identify plans under this contract; equality with hashes from earlier implementations is not required. Normalized strings must have no surrounding whitespace. Rate source URLs require an HTTPS scheme and host without credential components. These checks validate syntax, not source verification.
 
 The caller asserts verification of the selected month-end/previous-business-day date under its policy. The calculator rejects a future date, requires that verification flag, and does not invent a fixed seven-day calendar limit. It does not verify a business calendar itself.

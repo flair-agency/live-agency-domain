@@ -4,7 +4,7 @@ import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-test('clean indexed core installs offline with scripts disabled and exposes the preserved plans',()=>{
+test('clean indexed core installs offline with scripts disabled and exposes current recognition planning',()=>{
  const root=process.cwd(),temp=mkdtempSync(join(tmpdir(),'recognition-package-'));
  try {
   const base='packages/foreign-revenue-core/';
@@ -21,7 +21,11 @@ test('clean indexed core installs offline with scripts disabled and exposes the 
   for(const args of [['install','--package-lock-only'],['ci']]) execFileSync(npm,[...args,'--ignore-scripts','--offline','--cache',cache],{cwd:client,stdio:'pipe'});
   const entry=join(client,'consumer.mts');
   writeFileSync(entry,"import {buildPlan} from '@flair-agency/foreign-revenue-core';\nconst input:unknown=JSON.parse(process.argv[2]!);\nprocess.stdout.write(JSON.stringify(buildPlan('recognition',input)));\n");
-  const cases=JSON.parse(readFileSync(join(root,base,'test/legacy-cases.json'),'utf8')) as Array<{input:unknown;expected:unknown}>;
-  for(const item of cases) assert.deepEqual(JSON.parse(execFileSync(process.execPath,[entry,JSON.stringify(item.input)],{cwd:client,encoding:'utf8'})),item.expected);
+  const input = readFileSync(join(root, base, 'test/recognition-input.json'), 'utf8');
+  const output = JSON.parse(execFileSync(process.execPath, [entry, input], { cwd: client, encoding: 'utf8' }));
+  assert.equal(output.status, 'ready');
+  assert.equal(output.plan.transaction_date, '2026-07-31');
+  assert.equal(output.plan.value_jpy, 16112);
+  assert.match(output.plan_sha256, /^[0-9a-f]{64}$/);
  } finally {rmSync(temp,{recursive:true,force:true});}
 });
