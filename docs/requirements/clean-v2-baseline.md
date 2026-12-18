@@ -20,6 +20,24 @@ Before a destructive transition, protect required business data and verify that 
 
 Classify sources and rights before publication. Abstraction, renamed labels, synthetic values, an MIT license, or prior public availability do not alone establish permission to publish organization-owned or protected knowledge. Exact source content and history require their own review. Keep private originals, mappings, identifiers, credentials and operational evidence with their authorized owners.
 
+## Selected source for foreign-revenue recognition
+
+Owner decision: for the clean-v2 revenue-recognition migration,
+adopt the existing owning [recognition Skill](https://github.com/flair-agency/live-agency-foreign-currency-revenue-recognize/blob/b883c59efa249f260d84d6baf5e98b1fc509c6b2/SKILL.md)
+and its [normalized contract](https://github.com/flair-agency/live-agency-foreign-currency-revenue-recognize/blob/b883c59efa249f260d84d6baf5e98b1fc509c6b2/references/normalized-contracts.md)
+at revision `b883c59efa249f260d84d6baf5e98b1fc509c6b2` as the business
+specification for recognition. This record selects the source; it does not
+transfer ownership, create a competing contract or select receivable settlement.
+
+The permitted disclosure is limited to generic recognition requirements, the
+normalized input/output contract, pure calculation and synthetic tests.
+Flair-specific settings, original invoices and other evidence, real data,
+service mappings, connection and execution stay with their private owners.
+Historical implementation, exact historical hashes and unused settlement
+inputs are not adoption requirements. Neither this selection nor a ready plan
+authorizes production access or posting. The published implementation remains
+subject to normal review against this decision and the selected source.
+
 # Selection and protected effects
 
 Bind each protected operation to an explicitly selected actor, environment, target, resource scope, operation and compatible component/configuration identities. Missing, ambiguous, changed, unauthorized or incompatible selection stops before the effect. An installed package, ambient credential, browser state or nearby environment is not a selection.
