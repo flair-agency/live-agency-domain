@@ -55,6 +55,14 @@ for (const date of ['20260806', '2026-W32-4', '2026-02-30']) test(`invalid date:
   const x = input(); object(x.invoice).issue_date = date; assert.equal(buildPlan('recognition', x).status, 'invalid');
 });
 test('year zero is invalid', () => { const x = input(); object(x.invoice).revenue_month = '0000-07'; assert.equal(buildPlan('recognition', x).status, 'invalid'); });
+test('an earlier invoice issue date does not move the recognition date', () => {
+  const x = input();
+  object(x.invoice).issue_date = '2026-07-28';
+  const result = buildPlan('recognition', x);
+  assert.ok(result.status === 'ready');
+  assert.equal(result.plan.issue_date, '2026-07-28');
+  assert.equal(result.plan.transaction_date, '2026-07-31');
+});
 test('operation cannot be changed by input', () => {
   assert.equal(buildPlan('recognition', { operation: 'settlement' }).status, 'invalid');
   assert.equal(buildPlan('settlement', input()).status, 'invalid');

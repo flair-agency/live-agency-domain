@@ -81,9 +81,7 @@ export function buildPlan(operation, payload) {
         if ([...number].length > 200)
             throw new Error('invoice.invoice_number is too long');
         const month = string(inv.revenue_month, 'invoice.revenue_month'), closing = monthEnd(month);
-        const issued = date(inv.issue_date, 'invoice.issue_date');
-        if (issued < closing)
-            throw new Error('invoice.issue_date must not precede the revenue month end');
+        date(inv.issue_date, 'invoice.issue_date');
         const currency = string(inv.currency, 'invoice.currency');
         if (!/^[A-Z]{3}$/.test(currency))
             throw new Error('invoice.currency must be a three-letter uppercase code');
