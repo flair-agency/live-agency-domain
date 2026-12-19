@@ -67,7 +67,6 @@ export function buildPlan(operation: string, payload: unknown): PlanResult {
     if (Buffer.byteLength(JSON.stringify(p)) > 1024 * 1024) throw new Error('normalized input exceeds 1 MiB');
     const inv = object(p.invoice, 'invoice');
     const number = string(inv.invoice_number, 'invoice.invoice_number');
-    if ([...number].length > 200) throw new Error('invoice.invoice_number is too long');
     const month = string(inv.revenue_month, 'invoice.revenue_month'), closing = monthEnd(month);
     date(inv.issue_date, 'invoice.issue_date');
     const currency = string(inv.currency, 'invoice.currency');

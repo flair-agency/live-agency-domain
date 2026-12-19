@@ -63,6 +63,15 @@ test('an earlier invoice issue date does not move the recognition date', () => {
   assert.equal(result.plan.issue_date, '2026-07-28');
   assert.equal(result.plan.transaction_date, '2026-07-31');
 });
+test('invoice numbers have no separate length limit within the input bound', () => {
+  const x = input();
+  const invoiceNumber = 'SYNTH-' + 'x'.repeat(201);
+  object(x.invoice).invoice_number = invoiceNumber;
+  const result = buildPlan('recognition', x);
+  assert.ok(result.status === 'ready');
+  assert.equal(result.plan.invoice_number, invoiceNumber);
+});
+
 test('operation cannot be changed by input', () => {
   assert.equal(buildPlan('recognition', { operation: 'settlement' }).status, 'invalid');
   assert.equal(buildPlan('settlement', input()).status, 'invalid');
