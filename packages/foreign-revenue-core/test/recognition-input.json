@@ -1,0 +1,38 @@
+{
+  "operation": "recognition",
+  "invoice": {
+    "invoice_number": "SYNTH-2026-07",
+    "revenue_month": "2026-07",
+    "issue_date": "2026-08-06",
+    "currency": "USD",
+    "amount": "100.25",
+    "final": true,
+    "input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_profile_id": "synthetic-invoice",
+    "source_profile_version": "1"
+  },
+  "destination": {
+    "profile_id": "synthetic-accounting",
+    "profile_version": "1"
+  },
+  "fx_rate": {
+    "currency_pair": "USD/JPY",
+    "value": "160.72",
+    "rate_date": "2026-07-31",
+    "rate_type": "first_published_midpoint",
+    "source_url": "https://example.invalid/official-rate",
+    "source_verified": true,
+    "policy_date_verified": true
+  },
+  "policy": {
+    "non_business_month_end": "previous_business_day",
+    "jpy_rounding": "half_up",
+    "approval_required": true
+  },
+  "checks": {
+    "source_profile_match_count": 1,
+    "destination_profile_match_count": 1,
+    "duplicate_invoice_count": 0,
+    "month_conflict_count": 0
+  }
+}
