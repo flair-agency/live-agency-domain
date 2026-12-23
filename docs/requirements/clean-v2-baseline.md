@@ -20,6 +20,38 @@ Before a destructive transition, protect required business data and verify that 
 
 Classify sources and rights before publication. Abstraction, renamed labels, synthetic values, an MIT license, or prior public availability do not alone establish permission to publish organization-owned or protected knowledge. Exact source content and history require their own review. Keep private originals, mappings, identifiers, credentials and operational evidence with their authorized owners.
 
+## Selected source for foreign-revenue recognition
+
+For the clean-v2 revenue-recognition migration, the business owner selected
+the existing owning [recognition Skill](https://github.com/flair-agency/live-agency-foreign-currency-revenue-recognize/blob/b883c59efa249f260d84d6baf5e98b1fc509c6b2/SKILL.md)
+and its [normalized contract](https://github.com/flair-agency/live-agency-foreign-currency-revenue-recognize/blob/b883c59efa249f260d84d6baf5e98b1fc509c6b2/references/normalized-contracts.md)
+at revision `b883c59efa249f260d84d6baf5e98b1fc509c6b2` as the business
+specification for recognition. This record selects the source; it does not
+transfer ownership, create a competing contract or select receivable settlement.
+
+The two source files have separately identifiable reviewed content. For the
+fixed revision above the scope is:
+
+| Source and SHA-256 | Selected recognition meaning | Excluded from this selection |
+| --- | --- | --- |
+| Skill, `83231a11835feff9c784ab53f1d092fcbbcbdd0703b1136417179084fb397b39` | One final invoice; close on the last calendar day of the revenue month. Debit receivables and credit revenue. Approval of the exact plan, fresh evidence and readback are separate from calculation. | Legacy runtime, packaging, acquisition, monitoring and settlement procedures. |
+| Normalized contract, `39999f15d8714024c7ab1d2060a15f63281bc2058bf363acfb63c5dc08815430` | Verified first-published midpoint for month end or the verified previous business day; exact decimal calculation and whole-yen half-up rounding. Stop on duplicate number or source digest, applicable monthly conflict, incomplete evidence or ambiguous profile. | Unused settlement fields, any particular company's rate source, calendar, account mappings and bindings. |
+
+Disclosure decision: the public scope is the generic requirements identified
+above, normalized recognition inputs and outputs, pure calculation logic and
+synthetic tests. This boundary allows checking the result independently of a
+particular source or accounting service. Supplied evidence flags are not
+verification. A plan digest identifies its normalized facts, profile version,
+dates, amounts, memo and semantic lines, not an approved effect. The permission
+does not extend to wholesale source or history republication.
+Flair-specific settings, original invoices and other evidence, real data,
+service mappings, connection and execution stay with their private owners.
+Historical implementation, exact historical hashes and unused settlement
+inputs are not adoption requirements. Neither this selection nor a ready plan
+authorizes production access or posting. An implementation must be reviewed separately after normal integration of
+this selection. Until then this text remains a proposal, not authority for its
+own review.
+
 # Selection and protected effects
 
 Bind each protected operation to an explicitly selected actor, environment, target, resource scope, operation and compatible component/configuration identities. Missing, ambiguous, changed, unauthorized or incompatible selection stops before the effect. An installed package, ambient credential, browser state or nearby environment is not a selection.
